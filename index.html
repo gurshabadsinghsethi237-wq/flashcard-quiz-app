@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech & Product Interview Flashcards + Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>⚡ Interview Prep Studio</h1>
+      <p>3D Flashcards & Timed Quiz Mode • Python, SQL & FinTech Concepts</p>
+      <div class="mode-switch">
+        <button id="btn-flashcard-mode" class="mode-btn active">🗂️ Flashcard Mode</button>
+        <button id="btn-quiz-mode" class="mode-btn">🎯 Timed Quiz Mode</button>
+      </div>
+    </header>
+
+    <!-- FLASHCARD SECTION -->
+    <section id="flashcard-section">
+      <div class="progress-info">
+        <span id="card-counter">Card 1 of 6</span>
+        <span class="hint">Click card to flip</span>
+      </div>
+
+      <div class="flashcard-wrapper" id="flashcard">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <span class="topic-badge" id="card-topic">Python</span>
+            <h2 id="card-question">Loading question...</h2>
+          </div>
+          <div class="flashcard-back">
+            <span class="topic-badge answer-badge">Answer</span>
+            <p id="card-answer">Loading answer...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="prev-card" class="nav-btn">← Previous</button>
+        <button id="flip-card" class="action-btn">🔄 Flip Card</button>
+        <button id="next-card" class="nav-btn">Next →</button>
+      </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="quiz-section" class="hidden">
+      <div class="quiz-header">
+        <span id="quiz-progress">Question 1 of 6</span>
+        <span id="quiz-streak">🔥 Streak: 0</span>
+        <span id="quiz-timer">⏱️ 15s</span>
+      </div>
+
+      <div class="quiz-card">
+        <h2 id="quiz-question">Question text here</h2>
+        <div id="quiz-options" class="options-grid"></div>
+        <p id="quiz-feedback" class="feedback"></p>
+        <button id="next-quiz-btn" class="action-btn hidden">Next Question →</button>
+      </div>
+
+      <!-- FINAL SCOREBOARD -->
+      <div id="quiz-result" class="result-card hidden">
+        <h2>🎉 Quiz Complete!</h2>
+        <p id="final-score" class="score-big">You scored 0 / 6</p>
+        <p id="score-message"></p>
+        <button id="restart-quiz-btn" class="action-btn">🔁 Play Again</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
