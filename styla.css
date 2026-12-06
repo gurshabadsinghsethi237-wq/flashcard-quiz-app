@@ -1,0 +1,248 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1e293b, #0f172a);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2rem;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+header p {
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+.mode-switch {
+  display: inline-flex;
+  background: #1e293b;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  margin-bottom: 28px;
+}
+
+.mode-btn {
+  background: transparent;
+  color: #94a3b8;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.mode-btn.active {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Flashcard 3D Flip */
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.flashcard-wrapper {
+  perspective: 1000px;
+  height: 270px;
+  cursor: pointer;
+  margin-bottom: 22px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flashcard-wrapper.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  background: #0f2942;
+  border-color: #38bdf8;
+}
+
+.topic-badge {
+  background: #0284c7;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.answer-badge {
+  background: #10b981;
+}
+
+.flashcard-front h2 {
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.flashcard-back p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.nav-btn, .action-btn {
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-btn {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.nav-btn:hover {
+  background: #475569;
+}
+
+.action-btn {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.action-btn:hover {
+  background: #7dd3fc;
+}
+
+/* Quiz Mode */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  background: #1e293b;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+#quiz-timer {
+  color: #fbbf24;
+}
+
+.quiz-card, .result-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.quiz-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.options-grid {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.option-btn {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  padding: 14px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: #38bdf8;
+  background: #16243b;
+}
+
+.option-btn.correct {
+  background: #064e3b;
+  border-color: #10b981;
+  color: #a7f3d0;
+}
+
+.option-btn.wrong {
+  background: #7f1d1d;
+  border-color: #ef4444;
+  color: #fecaca;
+}
+
+.feedback {
+  min-height: 24px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.score-big {
+  font-size: 2rem;
+  color: #38bdf8;
+  font-weight: 700;
+  margin: 16px 0;
+}
